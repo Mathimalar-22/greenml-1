@@ -1,0 +1,8 @@
+pandas
+scikit-learn
+autogluon.tabular
+codecarbon
+pymoo
+streamlit
+plotly
+flask

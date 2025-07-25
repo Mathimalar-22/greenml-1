@@ -1,0 +1,20 @@
+# Dockerfile.api
+FROM python:3.12-slim
+
+WORKDIR /app
+
+# 1. Install dependencies, including setuptools for pkg_resources
+COPY requirements.txt .
+RUN pip install --no-cache-dir setuptools \
+    && pip install --no-cache-dir -r requirements.txt
+
+# 2. Copy your API code
+COPY src/api.py .
+
+# 3. Bake in the trained model & pointer
+COPY models/           ./models/
+COPY results/predictor_path.txt  ./results/
+
+EXPOSE 5000
+CMD ["python", "api.py"]
+
